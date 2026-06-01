@@ -1,0 +1,6 @@
+streamlit>=1.57,<2
+openai==1.58.1
+chromadb==0.5.23
+pypdf==5.1.0
+python-dotenv==1.0.1
+sentence-transformers==3.3.1
