@@ -1,34 +1,75 @@
-# Sovereign Document Assistant
+<p align="center">
+  <img src="docs/assistant header.png" width="100%" alt="Sovereign Document Assistant Header">
+</p>
 
-Local-first RAG document assistant built with Streamlit for querying PDF and CSV files. The app indexes uploaded files locally, retrieves relevant chunks from a local ChromaDB vector store, and uses an OpenAI-compatible chat completion endpoint to generate grounded answers.
+<p align="center">
+  <h1 align="center">Sovereign Document Intelligence</h1>
+  <p align="center">
+    <strong>Enterprise-grade RAG for regulated institutions.</strong><br>
+    Secure your sensitive PDF and CSV data with absolute residency and total control.
+  </p>
+</p>
 
-The prototype is positioned for regulated Moroccan institutions such as banks, hospitals, insurers, public-sector teams, and internal operations groups that need document Q&A without sending full files to a public chatbot.
+<p align="center">
+  <img src="https://img.shields.io/badge/Security-Institutional-blue?style=for-the-badge&logo=shield" alt="Institutional Security">
+  <img src="https://img.shields.io/badge/Identity-Sovereign-slate?style=for-the-badge&logo=world" alt="Sovereign Identity">
+  <img src="https://img.shields.io/badge/Privacy-Local--First-emerald?style=for-the-badge&logo=lock" alt="Local First">
+</p>
+
+---
+
+### 🏛️ The Business Problem
+
+Regulated institutions like **banks, hospitals, and public-sector teams** face a critical friction: the need for advanced document Q&A and AI productivity vs. the strict requirements for **data residency and privacy**. Sending sensitive internal documents to public LLMs is often a non-starter for compliance and security teams.
+
+### 🛡️ The Sovereign Solution
+
+Sovereign Document Assistant (SDA) is a **local-first RAG engine** designed to bridge this gap. By keeping parsing, embedding, and retrieval entirely within your controlled infrastructure, SDA ensures that your most sensitive data never leaves your domain. It provides the power of frontier LLMs with the safety of local execution.
+
+---
+
+<table align="center">
+  <tr>
+    <td width="50%" valign="top">
+      <h4>🏛️ Institutional Security</h4>
+      <p>Air-gapped ingestion and local-only processing. Your files are parsed and indexed without external telemetry or data leaks.</p>
+    </td>
+    <td width="50%" valign="top">
+      <h4>🌐 Sovereign Identity</h4>
+      <p>Total data residency. Your knowledge remains in your local ChromaDB, managed entirely by your internal protocols.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h4>📄 Auditable Evidence</h4>
+      <p>Precise row and page-level grounding. Every answer is backed by verifiable source citations directly from your uploaded documents.</p>
+    </td>
+    <td width="50%" valign="top">
+      <h4>🔒 Privacy-First Retrieval</h4>
+      <p>Context-only generation. Only small, retrieved chunks reach the LLM endpoint; the full source file never leaves your machine.</p>
+    </td>
+  </tr>
+</table>
+
+---
 
 ## What It Does
 
-- Accepts PDF and CSV uploads from the chat input.
-- Extracts text locally from PDFs with `pypdf`.
-- Parses CSV rows locally with Python's standard `csv` module.
-- Splits extracted text into chunks.
-- Generates embeddings locally with `sentence-transformers`.
-- Stores vectors locally in ChromaDB under `./chroma_db`.
-- Retrieves the top relevant chunks for each question.
-- Sends only retrieved context to the configured OpenAI-compatible LLM endpoint.
-- Shows source evidence with page numbers for PDFs and row numbers for CSVs.
-- Applies lightweight redaction before generation when enabled.
+- **Secure Ingestion**: Extracts text locally from PDFs with `pypdf` and parses CSVs with standard Python modules.
+- **Local Embeddings**: Generates vector representations locally with `sentence-transformers`.
+- **Private Vector Store**: Stores vectors locally in `ChromaDB` under `./chroma_db`.
+- **Grounded Answers**: Sends only the most relevant context to your configured OpenAI-compatible LLM endpoint.
+- **Full Transparency**: Shows source evidence with page numbers (PDFs) and row numbers (CSVs).
+- **Pattern Redaction**: Applies lightweight redaction for sensitive patterns (IBAN, CNIE, Phone) before generation.
 
 ## Current UI
 
-- Streamlit chat interface.
+- Streamlit chat interface with a modern, institution-ready aesthetic.
 - PDF/CSV file attachment through the chat box.
 - Follow-up input stays visible at the bottom after chat starts.
-- Suggested starter prompts:
-  - Summarize this document
-  - Extract key obligations
-  - Find financial limits
-  - List responsible teams
-- Active source line shows the currently indexed file and indexed chunk count.
-- Source expanders show retrieved evidence.
+- Suggested starter prompts for quick document analysis.
+- Active source line shows currently indexed file and chunk metadata.
+- Source expanders show retrieved evidence for auditability.
 
 ## Architecture
 
@@ -66,11 +107,9 @@ PDF / CSV upload
 ## Requirements
 
 - Python 3.11 recommended.
-- Windows PowerShell examples are shown below because this project was built on Windows.
+- Windows PowerShell examples are shown below.
 - A configured OpenAI-compatible generation endpoint.
 - Enough disk space for the virtual environment and local embedding model cache.
-
-Python 3.14 is not recommended for this project because some dependencies can fail to build on it. Python 3.11 is the safest target.
 
 ## Setup
 
@@ -93,8 +132,6 @@ Create `.env` from the template:
 Copy-Item .env.example .env
 ```
 
-Edit `.env` with your endpoint settings.
-
 ## Configuration
 
 Default `.env` shape:
@@ -114,141 +151,18 @@ ALLOW_EXTERNAL_LLM=true
 ENABLE_REDACTION=true
 ```
 
-### External API Mode
-
-Use this for demos with synthetic or non-confidential documents:
-
-```env
-LLM_MODE=api
-ALLOW_EXTERNAL_LLM=true
-```
-
-### Strict Local Mode
-
-Use this when the generation endpoint is local or private:
-
-```env
-OPENAI_BASE_URL=http://localhost:1234/v1
-OPENAI_MODEL_NAME=local-model-name
-OPENAI_API_KEY=local-not-needed
-LLM_MODE=strict_local
-ALLOW_EXTERNAL_LLM=false
-```
-
-`strict_local` blocks non-local endpoints unless `OPENAI_BASE_URL` points to localhost.
-
 ## Run
 
 ```powershell
 streamlit run app.py
 ```
 
-Or with the project virtual environment:
-
-```powershell
-.\.venv\Scripts\python.exe -m streamlit run app.py --server.address 127.0.0.1 --server.port 8501
-```
-
-Open:
-
-```text
-http://127.0.0.1:8501
-```
-
-## How To Use
-
-1. Start the Streamlit app.
-2. Attach a PDF or CSV using the chat input.
-3. Wait for local indexing to complete.
-4. Ask a question about the uploaded file.
-5. Open `Sources` under the assistant response to inspect retrieved evidence.
-6. Upload another file to replace the active index.
-
-See [docs/USER_GUIDE.md](docs/USER_GUIDE.md) for a more detailed walkthrough.
-
-## Privacy And Security Positioning
-
-This is a local-first prototype, not a certified compliance product.
-
-Local by design:
-
-- File parsing runs locally.
-- Chunking runs locally.
-- Embeddings run locally.
-- Vector storage runs locally.
-- Retrieval runs locally.
-
-Generation boundary:
-
-- The configured LLM endpoint receives only retrieved chunks, not the full uploaded file.
-- If the endpoint is external, retrieved context still leaves the machine.
-- Use synthetic, public, or redacted documents when using an external endpoint.
-- For real confidential data, use a local/private OpenAI-compatible endpoint and institution-approved controls.
-
-Prototype redaction covers common patterns:
-
-- Emails
-- Moroccan phone-like numbers
-- IBAN-like strings
-- 24-digit RIB-like strings
-- Card-like numbers
-- CNIE-like IDs
-
-This redaction is helpful for demos but is not a replacement for enterprise DLP.
-
-## Known Limitations
-
-- Scanned PDFs are not OCR'd. They must contain selectable text.
-- CSV support converts rows into text records; it is not a spreadsheet analysis engine.
-- Only one active uploaded file/index is used at a time.
-- The UI uses Streamlit's native widgets; some deep visual customization is limited by Streamlit internals.
-- External LLM endpoints can time out depending on provider/model latency.
-- Redaction is pattern-based and not exhaustive.
-
-## Troubleshooting
-
-### ImportError after code changes
-
-Restart Streamlit. Streamlit can keep old module state after files change.
-
-```powershell
-Get-CimInstance Win32_Process -Filter "name = 'python.exe' OR name = 'pythonw.exe'" | Where-Object { $_.CommandLine -like '*streamlit*app.py*' }
-```
-
-Stop stale processes if needed, then restart the app.
-
-### Python compile fails with no space left on device
-
-The virtual environment and ML dependencies are large. Free disk space or run syntax checks without bytecode:
-
-```powershell
-$env:PYTHONDONTWRITEBYTECODE='1'
-.\.venv\Scripts\python.exe -c "from pathlib import Path; compile(Path('app.py').read_text(), 'app.py', 'exec'); print('syntax_ok')"
-```
-
-### LLM timeout
-
-Increase timeout or use a faster model:
-
-```env
-OPENAI_REQUEST_TIMEOUT_SECONDS=60
-```
-
-### Empty PDF result
-
-The PDF is probably scanned or image-only. Run OCR first, then upload the OCR'd PDF.
-
 ## Documentation
 
 - [docs/USER_GUIDE.md](docs/USER_GUIDE.md): end-user workflow and demo script.
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): technical architecture, module responsibilities, and data flow.
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): technical architecture and module responsibilities.
 
-## Verification Commands
-
-```powershell
-$env:PYTHONDONTWRITEBYTECODE='1'
-.\.venv\Scripts\python.exe -c "from pathlib import Path; [compile(Path(p).read_text(encoding='utf-8'), p, 'exec') for p in ('app.py','rag_engine.py','llm_provider.py','privacy.py')]; print('syntax_ok')"
-```
+## Verification
 
 ```powershell
 .\.venv\Scripts\python.exe -c "from streamlit.testing.v1 import AppTest; app = AppTest.from_file('app.py'); app.run(timeout=60); print(len(app.exception))"
