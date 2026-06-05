@@ -58,7 +58,7 @@ Responsibilities:
 - Splits text into overlapping chunks.
 - Loads the local embedding model.
 - Embeds documents and queries locally.
-- Persists vectors to ChromaDB.
+- Persists vectors to `ChromaDB`.
 - Retrieves top-k relevant chunks.
 - Formats retrieved context for generation.
 - Returns answer, sources, privacy report, and raw retrieved chunks.
@@ -197,6 +197,7 @@ Potential external operation:
 - Generation call to `OPENAI_BASE_URL`
 
 Only retrieved context is sent to the LLM endpoint, but if that endpoint is external, the retrieved content still leaves the machine.
+
 
 ## Future Improvements
 

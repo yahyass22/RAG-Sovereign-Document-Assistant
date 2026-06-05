@@ -5,9 +5,7 @@ from typing import Any
 
 import streamlit as st
 from dotenv import load_dotenv
-
 from rag_engine import answer_query, index_csv, index_pdf
-
 
 load_dotenv()
 
@@ -70,17 +68,16 @@ def apply_styles() -> None:
             --panel-width: 820px;
         }
 
-        html, body, [data-testid="stApp"], [data-testid="stAppViewContainer"] {
-            background:
-                radial-gradient(circle at 8% 4%, rgba(220, 211, 255, 0.72) 0, rgba(220, 211, 255, 0) 34%),
-                radial-gradient(circle at 93% 6%, rgba(210, 229, 255, 0.78) 0, rgba(210, 229, 255, 0) 36%),
-                radial-gradient(circle at 90% 91%, rgba(255, 213, 188, 0.74) 0, rgba(255, 213, 188, 0) 38%),
-                radial-gradient(circle at 8% 88%, rgba(255, 218, 228, 0.62) 0, rgba(255, 218, 228, 0) 35%),
-                linear-gradient(180deg, #fbf8ff 0%, #fffaf4 58%, #fff1e7 100%) !important;
-            background-attachment: fixed !important;
-            color: var(--text);
-            font-family: "Source Sans Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        }
+html, body, [data-testid="stApp"], [data-testid="stAppViewContainer"] {
+    background:
+        radial-gradient(circle at 85% 15%, rgba(255, 143, 112, 0.25) 0, transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(189, 115, 255, 0.22) 0, transparent 45%),
+        radial-gradient(circle at 50% 0%, rgba(255, 215, 0, 0.1) 0, transparent 40%),
+        linear-gradient(180deg, #fcfafc 0%, #f7f5f9 100%) !important;
+    background-attachment: fixed !important;
+    color: #2d2a32;
+    font-family: "Source Sans Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
 
         [data-testid="stAppViewContainer"]:before {
             content: "";
@@ -378,14 +375,29 @@ def apply_styles() -> None:
             outline-offset: 2px !important;
         }
 
-        [data-testid="stPills"] label p,
-        [data-testid="stPills"] button p,
-        [data-testid="stPills"] label span,
-        [data-testid="stPills"] button span,
-        [data-testid="stPills"] [role="radio"] p,
-        [data-testid="stPills"] [role="radio"] span {
-            color: #252832 !important;
-        }
+        /* pill 1 — coral bg → deep red text + icon */
+        [data-testid="stPills"] label:nth-child(1) p,
+        [data-testid="stPills"] label:nth-child(1) span,
+        [data-testid="stPills"] label:nth-child(1) svg,
+        [data-testid="stPills"] label:nth-child(1) svg path { color: #8B1800 !important; fill: #8B1800 !important; }
+
+        /* pill 2 — mint bg → deep teal text + icon */
+        [data-testid="stPills"] label:nth-child(2) p,
+        [data-testid="stPills"] label:nth-child(2) span,
+        [data-testid="stPills"] label:nth-child(2) svg,
+        [data-testid="stPills"] label:nth-child(2) svg path { color: #0A4A38 !important; fill: #0A4A38 !important; }
+
+        /* pill 3 — amber bg → deep brown text + icon */
+        [data-testid="stPills"] label:nth-child(3) p,
+        [data-testid="stPills"] label:nth-child(3) span,
+        [data-testid="stPills"] label:nth-child(3) svg,
+        [data-testid="stPills"] label:nth-child(3) svg path { color: #5C3200 !important; fill: #5C3200 !important; }
+
+        /* pill 4 — periwinkle bg → deep navy text + icon */
+        [data-testid="stPills"] label:nth-child(4) p,
+        [data-testid="stPills"] label:nth-child(4) span,
+        [data-testid="stPills"] label:nth-child(4) svg,
+        [data-testid="stPills"] label:nth-child(4) svg path { color: #1A2E7A !important; fill: #1A2E7A !important; }
 
         .evidence-card {
             border: 1px solid var(--line);
@@ -720,7 +732,9 @@ def answer_prompt(prompt: str, append_user: bool = True) -> None:
             except Exception as exc:
                 response = f"The assistant could not complete the request: {exc}"
                 st.error(response)
-                st.session_state.messages.append({"role": "assistant", "content": response})
+                st.session_state.messages.append(
+                    {"role": "assistant", "content": response}
+                )
 
 
 def handle_chat_submission(submission: Any) -> None:
@@ -745,7 +759,10 @@ def handle_chat_submission(submission: Any) -> None:
         st.session_state.messages.append({"role": "user", "content": text})
         st.session_state.pending_prompt = text
     elif files:
-        st.success("Document indexed. Ask a question when you're ready.", icon=":material/check_circle:")
+        st.success(
+            "Document indexed. Ask a question when you're ready.",
+            icon=":material/check_circle:",
+        )
 
 
 def render_document_status() -> None:
@@ -761,7 +778,9 @@ def render_document_status() -> None:
         )
         return
 
-    filename = escape(str(st.session_state.index_summary.get("document_name", "Document indexed")))
+    filename = escape(
+        str(st.session_state.index_summary.get("document_name", "Document indexed"))
+    )
     file_type = str(st.session_state.index_summary.get("file_type", "file"))
     unit_label = "rows" if file_type == "CSV" else "pages"
     pages = st.session_state.index_summary.get("page_count", "-")
@@ -796,7 +815,10 @@ def main() -> None:
 
         render_logo(compact=has_chat)
         title_class = "assistant-title compact" if has_chat else "assistant-title"
-        st.markdown(f'<div class="{title_class}">Sovereign Document Assistant</div>', unsafe_allow_html=True)
+        st.markdown(
+            f'<div class="{title_class}">Sovereign Document Assistant</div>',
+            unsafe_allow_html=True,
+        )
         render_document_status()
 
         render_messages()
@@ -820,7 +842,7 @@ def main() -> None:
                 label_visibility="collapsed",
                 width="stretch",
             )
-            st.markdown('</div>', unsafe_allow_html=True)
+            st.markdown("</div>", unsafe_allow_html=True)
             if selected:
                 prompt = SUGGESTIONS[selected]
                 st.session_state.messages.append({"role": "user", "content": prompt})

@@ -164,7 +164,7 @@ http://127.0.0.1:8501
 5. Open `Sources` under the assistant response to inspect retrieved evidence.
 6. Upload another file to replace the active index.
 
-See `docs/USER_GUIDE.md` for a more detailed walkthrough.
+See [docs/USER_GUIDE.md](docs/USER_GUIDE.md) for a more detailed walkthrough.
 
 ## Privacy And Security Positioning
 
@@ -240,8 +240,8 @@ The PDF is probably scanned or image-only. Run OCR first, then upload the OCR'd 
 
 ## Documentation
 
-- `docs/USER_GUIDE.md`: end-user workflow and demo script.
-- `docs/ARCHITECTURE.md`: technical architecture, module responsibilities, and data flow.
+- [docs/USER_GUIDE.md](docs/USER_GUIDE.md): end-user workflow and demo script.
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): technical architecture, module responsibilities, and data flow.
 
 ## Verification Commands
 
